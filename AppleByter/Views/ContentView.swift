@@ -6,14 +6,15 @@
 //
 
 import SwiftUI
+import Foundation
 
 struct ContentView: View {
+    @StateObject private var vm = NotesViewModel()
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationSplitView {
+            SidebarView(viewModel: vm)
+        } detail: {
+            NotesView(vm: vm)
         }
         .padding()
     }
